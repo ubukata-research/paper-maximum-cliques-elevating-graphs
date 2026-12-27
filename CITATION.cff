@@ -4,7 +4,15 @@ title: "Maximum Cliques in Elevating Graphs of Boolean and Subspace Lattices"
 authors:
   - family-names: "Ubukata"
     given-names: "Touya"
+    affiliation: "Independent Researcher, Kawasaki, Japan"
 date-released: "2026-12-27"
 version: "4.0.0"
+doi: "10.5281/zenodo.25685888"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25685887"
+    description: "Zenodo Concept DOI (resolves to latest version)"
+url: "https://doi.org/10.5281/zenodo.25685888"
 repository-code: "https://github.com/ubukata-research/paper-maximum-cliques-elevating-graphs"
+license: "CC-BY-4.0"
 notes: "Author preprint submitted to Journal of Algebra (December 2026)."
