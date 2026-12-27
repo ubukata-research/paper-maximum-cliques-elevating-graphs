@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=6.5in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximum Cliques in Elevating Graphs of Boolean and Subspace Lattices},pdfauthor={Touya Ubukata}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Maximum Cliques in Elevating Graphs\\of Boolean and Subspace Lattices}
+\author{Touya Ubukata\textsuperscript{a}\\[3pt]
+\small \textsuperscript{a}Independent Researcher, Kawasaki, Japan\\
+\small Corresponding author: \href{mailto:touya18.u@gmail.com}{touya18.u@gmail.com}}
+\date{\small December 2026}
+\begin{document}
+\righthyphenmin=3
+\begingroup
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\@title\par}\vspace{9pt}
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\vspace{3pt}
+  {\@date\par}
+  \end{center}}
+\makeatother
+\maketitle
+\endgroup
+\begin{abstract}
+We determine the maximum number of nontrivial intervals that lift against one another in both directions for two families of finite lattices. A random flag with a distinguished element or one-dimensional subspace reduces the upper bound to a weighted antichain problem. An entire rank-sum layer attains the bound. We also classify all maximum cliques. For transfer systems this establishes the sharpness of the bound in Theorem~C of Adamyk et al.\ (2025) and yields the formula in their Conjecture 8.3. In the Boolean case, the result gives a negative answer to Question 7.5 of Luo and Rognerud's FPSAC paper (2025) for every even rank at least eight.
+\end{abstract}
+{\small\noindent\textbf{Keywords}\quad transfer systems, elevating graphs, Boolean lattices, subspace lattices, weighted antichains.\\[3pt]
+\textbf{MSC 2020}\quad Primary 06A07\qquad Secondary 05C69, 20D30\par}
+
+\section{Two lattices and an extremal problem}
+For $n\ge1$, let $L_{n,q}$ denote the Boolean lattice of subsets of $[n]$ when $q=1$, and the lattice of subspaces of $\mathbb F_q^n$ when $q$ is a prime power. Rank means cardinality or dimension, respectively. We use $q=1$ as a counting convention. Write $\bot$ and $\top$ for the least and greatest elements of either lattice. The vertices of the elevating graph are nontrivial intervals $(A,B)$ with $A<B$. Distinct vertices $(A,B)$ and $(C,D)$ are adjacent if
+\begin{equation}
+ A\le C,\ B\le D\quad\Longrightarrow\quad B\le C
+ \label{lifting}
+\end{equation}
+and the same implication holds with the two intervals interchanged. Write $\omega_{n,q}$ for the clique number and set
+\[
+ \mathcal L_k=\{(A,B):A<B,\ \rk A+\rk B=k\},\qquad R_k=|\mathcal L_k|.
+\]
+Each $\mathcal L_k$ is a clique: simultaneous weak increases in both endpoints with fixed rank sum force equality of the endpoints. Duality gives $R_{n-1}=R_{n+1}$.
+
+\begin{theorem}\label{main}
+For either family, $\omega_{n,q}=\max\{R_n,R_{n+1}\}$. The two values are distinct, and the larger one is given by
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Lattice & $R_{n+1}>R_n$ & $R_n>R_{n+1}$\\
+\midrule
+Boolean ($q=1$)&$n=2,4,6$& all other $n$\\
+Subspace ($q\ge2$)&$n=2,4$& all other $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $R_n>R_{n+1}$, the only maximum clique is $\mathcal L_n$. Otherwise the maximum cliques are $\mathcal L_{n-1}$ and $\mathcal L_{n+1}$, with two additional cliques precisely when $(n,q)=(2,1)$.
+\end{theorem}
+
+In the Boolean case each element is outside $B$, in $B\setminus A$, or in $A$. Removing diagonal intervals gives
+\[
+ R_k=[z^k]\big((1+z+z^2)^n-(1+z^2)^n\big).
+\]
+At $n=8$, $R_8=1107-70=1037$ whereas $R_9=1016$. The proposed lower bound in \cite{fpsac,luo} is therefore not the exact value at this rank. Layer constructions appear in \cite{fpsac,luo}. The reversal at rank eight is identified in \cite{adamyk}. The challenge is to bound arbitrary cliques without assuming symmetry.
+
+\paragraph{Motivation.}
+The Boolean case arose from a question in the philosophy of concept formation. How can we distinguish deriving an answer from verifying a proposed answer? In the motivating model a coordinate $f\colon[n]\to\{0,1,2\}$ gives nested sets $C=f^{-1}(0)$ and $D=f^{-1}(\{0,1\})$. It blocks a step from $A$ to $B$ precisely if $A\subseteq C$, $B\subseteq D$ and $B\nsubseteq C$. Thus the coordinate permits a step if and only if~\eqref{lifting} holds. If $f$ never takes the value $1$, then $C=D$ and no step is blocked. The remaining coordinates correspond bijectively to nontrivial intervals.
+
+\paragraph{Scope.}
+We interpret Question~7.5 of \cite{fpsac} and Question~10.10 of \cite{luo} in light of the accompanying propositions and tables. Each asks for the maximum number of lower covers of a single transfer system on $B_n$. Counting all transfer systems is a separate problem.
+
+\section{From generators to mutually lifting intervals}
+A transfer system on a finite lattice $L$ is a partial order contained in the lattice order, containing the identity arrows and closed under restriction: restricting $a\to b$ to $y\le b$ gives $a\wedge y\to y$. The system generated by $S$ consists of identities and composites of restrictions of the arrows of $S$. Indeed, to restrict such a composite, intersect each vertex on its path with the new codomain.
+
+Under the bijection of Luo and Rognerud \cite[Theorem~6.1]{fpsac}, \cite[Theorems~1.5--1.6]{luo}, a clique generates the corresponding transfer system $T$. Its vertices are the distinct join labels of the lower covers of $T$, one per cover. Thus its size is the number of lower covers. Adamyk et al. prove equicardinality of minimal generating sets for group transfer systems \cite[Proposition~2.13 and Corollary~2.14]{adamyk}. The following direct argument applies to any finite lattice.
+
+\begin{lemma}\label{gen}
+Each transfer system on a finite lattice has a clique as an inclusion-minimal generating set. All its inclusion-minimal generating sets have equal cardinality. The maximum of this cardinality over all transfer systems is the clique number.
+\end{lemma}
+\begin{proof}
+A clique $F$ is an irredundant generating set. For fixed $f\in F$, the arrows against which $f$ has the left lifting property \eqref{lifting} include identities and are closed under composition and restriction, by direct application of the implication. Since $f$ does not lift against itself, it cannot be generated by the other members.
+
+Conversely, fix a transfer system $T$. A nonidentity arrow is indecomposable if it cannot factor in $T$ through a strictly intermediate object. Let $E$ be the indecomposable arrows maximal under the restriction order. Finiteness implies that every nonidentity arrow factors into indecomposable arrows, each a restriction of an element of $E$, so $E$ generates $T$.
+If distinct $(a,b),(c,d)\in E$ violate \eqref{lifting}, put $x=b\wedge c$. Then $a\le x<b$. Restriction gives $a\to x$ and $x\to b$ in $T$. Indecomposability implies $x=a$. Hence $(a,b)$ is a restriction of $(c,d)$. Maximality forces equality. Thus $E$ is a clique.
+
+Let $S$ be an inclusion-minimal generating set of $T$. It contains no identities, since these are generated by the empty set. Each $e=(a,b)\in E$, by indecomposability, is a restriction of some $s=(u,v)\in S$. Fix for each $s$ a factorization into nonidentity indecomposable arrows of $T$. Intersect its path with $b$. Exactly one nonidentity step remains and it is $e$. Maximality ensures that the original step is also $e$. Since $a=u\wedge b\le u$ and the original path reaches $a$ from $u$, one has $u=a$. Thus $e$ is the first step in the fixed factorization. Distinct $e$ require distinct $s$. The selected $s$ already generate $E$ and hence $T$. Minimality shows $|S|=|E|$. Together with the first paragraph this proves the result.
+\end{proof}
+
+\begin{corollary}\label{groups}
+Let $c(G)$ denote the maximum size of a minimal basis among all $G$-transfer systems. For distinct primes $p_1,\ldots,p_n$ and any prime $p$,
+\[
+ c(C_{p_1\cdots p_n})=\omega_{n,1},\qquad c((C_p)^n)=\omega_{n,p}.
+\]
+\end{corollary}
+\begin{proof}
+Conjugation is trivial in both groups, and their subgroup lattices are respectively the Boolean lattice and the subspace lattice over $\mathbb F_p$. Apply Lemma~\ref{gen}. For $q=p^a$ with $a>1$, the subspace-lattice result concerns only $\mathbb F_q$-linear subspaces, not all subgroups of its additive group.
+\end{proof}
+
+\section{Uniform sampling of every interval type}
+The type of $(A,B)$ is $(i,j)=(\rk A,\rk B)$. For $0\le i<j\le n$ its multiplicity is
+\[
+ W_{ij}=\gb{n}{j}\gb{j}{i}
+ =\frac{[n]_q!}{[i]_q![j-i]_q![n-j]_q!},\qquad
+ [s]_q=1+q+\cdots+q^{s-1}.
+\]
+Here $[0]_q=0$, $[s]_q!=\prod_{h=1}^s[h]_q$ with empty product one. The Gaussian binomial counts subspaces by counting ordered independent vectors and dividing by the number of bases. At $q=1$ it is the ordinary binomial. Thus $R_k=\sum_{i+j=k,\ i<j}W_{ij}$.
+
+\begin{lemma}\label{sampling}
+Order the types componentwise and give type $(i,j)$ weight $W_{ij}$. The clique number equals the maximum total weight of an antichain of types.
+\end{lemma}
+\begin{proof}
+Choose uniformly a permutation $(e,v_1,\ldots,v_{n-1})$ of the ground set or an ordered basis $(e,v_1,\ldots,v_{n-1})$ of the vector space. Let $P_i$ be the set or span of the first $i$ of the $v$'s, and let $E$ be the singleton or line generated by $e$. Simultaneously choose one representative of each type:
+\[
+ A_i=P_i,\qquad B_j=E\vee P_{j-1}.
+\]
+For fixed $(i,j)$ the representative is uniform, by transitivity of the symmetric or general linear group on flags of these ranks. If $i\le i'$ and $j\le j'$, then $A_i\le A_{i'}$ and $B_j\le B_{j'}$, while $E\le B_j$ and $E\nleq A_{i'}$. In particular $B_j\nleq A_{i'}$. Thus representatives of distinct comparable types violate \eqref{lifting}.
+
+The types of representatives lying in a clique $F$ therefore form an antichain. If $H$ is the maximum weight of an antichain, taking expectations gives
+\[
+ |F|=\sum_{i<j} W_{ij}\Pr((A_i,B_j)\in F)\le H.
+\]
+Conversely, select all vertices of the types in a maximum-weight antichain. Vertices of different types are incomparable in the endpoint order, and simultaneous endpoint inclusion within one type forces equality. This gives a clique of size $H$.
+\end{proof}
+The distinguished $E$ prevents an earlier interval from ending before a later one starts. No symmetry assumption on $F$ is needed.
+
+Let $F_{ij}$ consist of the vertices of $F$ of type $(i,j)$. If every vertex of type $(i,j)$ has nonnegative payoff $u_{ij}$, the same argument gives the maximum clique payoff using weights $u_{ij}W_{ij}$. The vectors of occupation fractions $|F_{ij}|/W_{ij}$ lie in the convex hull of antichain indicator vectors by sampling. Conversely, each indicator vector is realized by taking all vertices of the chosen types. The two convex hulls coincide.
+
+\paragraph{Example.} In the Boolean lattice with $n=4$, take the ordering $(4,1,2,3)$ with marked element $4$. Representatives of types $(0,2)$ and $(1,3)$ are $(\varnothing,\{4,1\})$ and $(\{1\},\{4,1,2\})$, which violate \eqref{lifting}. In contrast, the incomparable types $(0,3)$ and $(1,2)$ together give $4+12=16$ intervals, all with rank sum three.
+\section{Optimizing types}
+For fixed rank difference $d=j-i\in\{1,\ldots,n\}$ the largest weight is
+\[
+ w_d=\gb{n}{d}\gb{n-d}{\lfloor(n-d)/2\rfloor}.
+\]
+Indeed, $W_{i+1,i+d+1}/W_{i,i+d}=[n-d-i]_q/[i+1]_q$. The maximizing values of $i$ are exactly the floor and ceiling of $(n-d)/2$. For distinct types $(i,j),(i',j')$ in an antichain we may assume $i<i'$. Then $j>j'$, so $(j-i)-(j'-i')\ge2$. Conversely, any set of nonconsecutive differences can simultaneously realize the weights $w_d$ by taking $i_d=\lfloor(n-d)/2\rfloor$, $j_d=i_d+d$. Hence we must maximize the sum of weights over nonconsecutive indices.
+
+\begin{lemma}\label{parity}
+Every optimal set of differences consists of all the odd indices or all the even indices.
+\end{lemma}
+\begin{proof}
+For $1\le d<n$, cancellation gives
+\begin{equation}
+ \frac{w_{d+1}}{w_d}=\frac{[\lceil(n-d)/2\rceil]_q}{[d+1]_q}.
+ \label{ratio}
+\end{equation}
+The ratio strictly decreases with $d$. Fix any maximizer $r$ of $w_d$. On each of the ranges $1\le d<r$ and $r<d\le n$, weights strictly decrease with distance from $r$, even if two adjacent indices tie for the maximum.
+
+Fix whether $r$ is selected. On either side list the selected distances as $t_1<\cdots<t_k$. Nonconsecutiveness gives $t_j\ge a+2(j-1)$, where $a=2$ if $r$ is selected and $a=1$ otherwise. Moving the selected indices to these minimum distances preserves feasibility and strictly increases the weight unless all bounds are equalities. Since all weights are positive, the progression must extend to the last available position of that parity. Indices on opposite sides differ by at least two, so the two sides can be optimized independently once the choice at $r$ is fixed. Their union, together with $r$ if selected, is exactly one parity class.
+\end{proof}
+
+When $d\equiv n\pmod2$, the maximizing type is unique and has rank sum $n$. For the opposite parity the two choices have rank sums $n-1$ and $n+1$. The two parity totals are therefore $R_n$ and $R_{n+1}$. In the latter parity, consecutive chosen differences differ by two. Switching between floor and ceiling makes one of the two endpoint ranks coincide, so all choices must be on the same side.
+
+\paragraph{Boolean comparison.}
+Let $c_k=[z^k](1+z+z^2)^n$. Symmetry and unimodality (by induction using convolution with $(1,1,1)$) give $c_n\ge c_{n+1}$. For odd $n$ only the adjacent layer has a positive diagonal correction, so $R_n>R_{n+1}$. For even $n$, put
+\[
+ D_n=c_n-c_{n+1}=\frac1{2\pi}\int_{-\pi}^{\pi}(1-\cos t)(1+2\cos t)^n\,dt,\qquad R_n-R_{n+1}=D_n-\binom{n}{n/2}.
+\]
+The first identity follows by Fourier inversion and the second by removing the diagonal. The $D_{2m}$ are moments of $(1+2\cos t)^2$ under a positive measure. Cauchy--Schwarz gives
+\[
+ D_{2m}^2\le D_{2m-2}D_{2m+2}\quad(m\ge1),
+\]
+so the ratios $D_{2m+2}/D_{2m}$ are nondecreasing. The values $D_2,D_4,D_6,D_8$ are $1,3,15,91$. Since $91/15>4$, $D_8>70$ and $\binom{2m+2}{m+1}/\binom{2m}{m}<4$, induction gives $D_n>\binom{n}{n/2}$ for every even $n\ge8$. The reverse inequality holds at $n=2,4,6$. This proves the Boolean comparison.
+
+\clearpage
+\section{Comparing the layers over finite fields}
+Let $q\ge2$, abbreviate $[a]_q$ to $[a]$, and put $w_d=0$ outside $1\le d\le n$. We determine the sign of
+\[
+ \Delta=R_n-R_{n+1}=\sum_{d=1}^n(-1)^{n-d}w_d.
+\]
+For $a,b\ge1$, the identity $[a+b]=q^b[a]+[b]$ gives $[a]/[a+b]<q^{-b}$. By \eqref{ratio}, the weights decrease outward from the one or two largest terms. Any remaining outward alternating sum starting with a positive term is nonnegative by pairing consecutive terms.
+
+\paragraph{$n=3m$, $m\ge1$.} The largest weight $w_m$ enters with a plus sign. Each neighboring weight is at most $w_m[m]/[m+1]$ and enters with a minus sign. The remaining terms start positively on both sides. Hence
+\[
+ \Delta\ge w_m\left(1-2\frac{[m]}{[m+1]}\right)>0.
+\]
+
+\paragraph{$n=3m+1$, $m\ge2$.} The equal maxima $w_m=w_{m+1}$ cancel. The next positive term on the left is $w_{m-1}$. The two nearest negative terms after cancellation satisfy the bounds
+\[
+ \frac{w_{m+2}}{w_{m-1}}=\frac{[m+1]}{[m+2]}<q^{-1},\qquad
+ \frac{w_{m-2}}{w_{m-1}}\le\frac{[m-1]}{[m+2]}<q^{-3}.
+\]
+At $m=2$ the second bound uses $w_0=0$. Pairing the remainder gives $\Delta\ge w_{m-1}-w_{m-2}-w_{m+2}>0$.
+
+\paragraph{$n=3m+2$, $m\ge1$.} Again $w_m=w_{m+1}$ cancel. The next positive term is now $w_{m+2}$ on the right, and
+\[
+ \frac{w_{m-1}}{w_{m+2}}\le\frac{[m]}{[m+1]}<q^{-1},\qquad
+ \frac{w_{m+3}}{w_{m+2}}=\frac{[m]}{[m+3]}<q^{-3}.
+\]
+At $m=1$ the first bound uses $w_0=0$. On each side the remaining sum is either empty or begins with a positive term. Since $q^{-1}+q^{-3}<1$, we obtain $\Delta>0$.
+
+\paragraph{Low ranks.} At $n=1$, $\Delta=1$. At $n=2$, $\Delta=1-[2]<0$. At $n=4$, the equal maxima $w_1=w_2$ cancel and $\Delta=w_4-w_3=1-[4]<0$. This completes the finite-field comparison.
+
+For comparison, the following table gives the two layer sizes for three even ranks. Each entry is a sum of the multiplicities $W_{ij}$ over the indicated rank sum.
+\begin{center}
+\begin{tabular}{r@{\qquad}rr@{\qquad}rr}
+\toprule
+ &\multicolumn{2}{c@{\qquad}}{Boolean}&\multicolumn{2}{c}{Subspaces over $\mathbb F_2$}\\
+$n$&$R_n$&$R_{n+1}$&$R_n$&$R_{n+1}$\\
+\midrule
+4&13&16&106&120\\
+6&121&126&24739&19593\\
+8&1037&1016&22118956&18751170\\
+\bottomrule
+\end{tabular}
+\end{center}
+By Corollary~\ref{groups}, the Boolean comparison gives equality in the lower bound of \cite[Theorem~C]{adamyk}, and the finite-field comparison with $q=p$ proves \cite[Conjecture~8.3]{adamyk}. For both lattice families the maximizing types are rainbows in the terminology of \cite{adamyk}.
+
+\clearpage
+\section{Equality and the shape of maximum cliques}
+Let $F$ be a maximum clique and $X$ the weight of the sampled antichain in Lemma~\ref{sampling}. We have $X\le H$ for every sample and $\mathbb E X=|F|=H$. Since each sample has positive probability, every sample gives an optimal antichain.
+
+When the central layer is larger, Lemma~\ref{parity} and the uniqueness of the maximizing type at each selected difference force the same central types in every sample. Every interval appears in some sample. Hence $F=\mathcal L_n$.
+
+When the neighboring layer is larger, Section~4 shows that the only optimal type antichains have rank sum $n-1$ or $n+1$. It remains to exclude different choices in different samples. Suppose $n\ge3$. Given a point $P$ and a hyperplane $K$ with $P\le K$, take $v_1$ generating $P$, complete it to an ordering or basis of $K$, designate another member as $e$, and take $v_{n-1}$ outside $K$. Then $A_1=P$ and $B_{n-1}=K$. At difference $n-1$, the two possible choices yield
+\[
+ \mathbf 1_F(\bot,K)+\mathbf 1_F(P,\top)=1\qquad(P\le K).
+\]
+Any two points belong to a common hyperplane. The second indicator is therefore constant on all points. Every sample chooses the same side, and the clique is the entire layer $\mathcal L_{n-1}$ or $\mathcal L_{n+1}$.
+
+For $n=2$ the interval $(\bot,\top)$ is isolated. Intervals $(\bot,P)$ and $(P,\top)$ form two complete graphs. The only edges between them are the corresponding matching edges. Each side contains $q+1$ vertices. A clique meeting both sides has size at most two and is maximum only for $q=1$, when the two matching edges give two additional maximum cliques. This finishes the proof of Theorem~\ref{main}.
+
+By Lemma~\ref{gen} and the bijection in Section~2, the number of transfer systems with a largest possible minimal basis on a fixed labeled lattice is therefore $1$ if $R_n>R_{n+1}$, $4$ if $(n,q)=(2,1)$, and $2$ otherwise.
+
+\begingroup
+\small
+\newcommand{\declarationheading}[1]{\par\addvspace{9pt}\noindent{\normalsize\bfseries #1}\par\nobreak\vspace{2pt}\noindent}
+\declarationheading{Acknowledgements}
+The author thanks T.~Sugimoto, K.~Moribayashi, and M.~Sunako for their support of this work.
+
+\declarationheading{Funding}
+The author funded this work personally. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\declarationheading{Declaration of competing interest}
+The author has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\declarationheading{Declaration of generative AI use}
+The author developed the initial ideas for this work and used ChatGPT (OpenAI) and \mbox{Gemini} (Google) to refine the mathematical formulations and proofs. The author also used ChatGPT to draft the manuscript, translate it from Japanese into English, review the proofs and run numerical checks. The author reviewed the AI-generated output, checked the proofs, citations, references and English translation, and revised the manuscript as needed. The author takes full responsibility for the content of this article.
+
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{fpsac} Y. Luo and B. Rognerud, Lattice of transfer systems, S\'em. Lothar. Combin. 93B (2025), Article 112 (FPSAC, Sapporo).
+\bibitem{luo} Y. Luo and B. Rognerud, On the lattice of the weak factorization systems on a finite lattice, J. Algebra 693 (2026), 277--328. \href{https://doi.org/10.1016/j.jalgebra.2026.01.017}{doi:10.1016/j.jalgebra.2026.01.017}. Numbering follows \href{https://arxiv.org/abs/2410.06182v1}{\mbox{arXiv:2410.06182v1}}.
+\bibitem{adamyk} K. Adamyk, S. Balchin, M. Barrero, S. Scheirer, N. Wisdom and V. Zapata Castro, On minimal bases in homotopical combinatorics, \href{https://arxiv.org/abs/2506.11159}{arXiv:2506.11159v1} (2025).
+\end{thebibliography}
+\end{document}

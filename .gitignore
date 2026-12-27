@@ -1,0 +1,37 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Lean 4 / Lake
+.lake/
+build/
+
+# Rust / C++
+target/
+*.o
+*.obj
+*.exe
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/

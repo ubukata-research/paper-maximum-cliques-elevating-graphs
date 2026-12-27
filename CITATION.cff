@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite it using the metadata below."
+title: "Maximum Cliques in Elevating Graphs of Boolean and Subspace Lattices"
+authors:
+  - family-names: "Ubukata"
+    given-names: "Touya"
+date-released: "2026-12-27"
+version: "4.0.0"
+repository-code: "https://github.com/ubukata-research/paper-maximum-cliques-elevating-graphs"
+notes: "Author preprint submitted to Journal of Algebra (December 2026)."

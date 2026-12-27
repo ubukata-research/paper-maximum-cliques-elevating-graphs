@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=6.5in,vmargin=1in]{geometry}
+\usepackage{luatexja}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={ブール束と部分空間束の持ち上げグラフにおける最大クリーク（参考用日本語訳）},pdfauthor={Touya Ubukata}}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\rk}{\operatorname{rk}}
+\title{ブール束と部分空間束の持ち上げグラフにおける最大クリーク\\{\small （参考用日本語訳・非正本 / Non-authoritative Japanese Reference Translation）}}
+\author{Touya Ubukata\textsuperscript{a}\\[3pt]
+\small \textsuperscript{a}Independent Researcher, Kawasaki, Japan\\
+\small Corresponding author: \href{mailto:touya18.u@gmail.com}{touya18.u@gmail.com}}
+\date{\small 2026年12月}
+\begin{document}
+\righthyphenmin=3
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{【参考用日本語訳（非正本）に関する注記 / Note on Reference Translation】}\\
+本稿は英語版正本 \emph{Maximum Cliques in Elevating Graphs of Boolean and Subspace Lattices}（\emph{Journal of Algebra} 投稿済著者プレプリント \texttt{Marked\_Flags\_en\_v4.tex}）の読解補助を目的とした参考用日本語訳であり、正本（authoritative version）ではない。定義・定理・証明の厳密な解釈および引用はすべて英語版正本（\texttt{paper/en/main.tex}）を基準とされたい。}}
+\vspace{9pt}
+
+\begin{abstract}
+2つの有限束の族に対し、互いに双方向に持ち上げ条件（lifting property）を満たす非自明な区間の最大個数を決定する。1つの指定された元または1次元部分空間を備えたランダムな旗（marked flag）を用いることで、上界の評価は重み付き反鎖（weighted antichain）問題へと帰着される。階数和が一定の単一の層（rank-sum layer）全体がこの上界を達成する。さらに、すべての最大クリークを完全に分類する。移送系（transfer systems）の文脈において、本結果は Adamyk ら (2025) の定理Cの下界が鋭い（一致する）ことを確立し、同論文の予想8.3の公式を与える。ブール束の場合には、8以上のすべての偶数階数において Luo と Rognerud の FPSAC 論文 (2025) の問7.5に対する否定的解答を与える。
+\end{abstract}
+{\small\noindent\textbf{キーワード}\quad 移送系、持ち上げグラフ、ブール束、部分空間束、重み付き反鎖。\\[3pt]
+\textbf{MSC 2020}\quad Primary 06A07\qquad Secondary 05C69, 20D30\par}
+
+\section{2つの束と極値問題}
+$n\ge1$ に対し、$q=1$ のときは $[n]$ の部分集合がなすブール束を、$q$ が素数冪のときは $\mathbb F_q^n$ の部分空間がなす束を $L_{n,q}$ で表す。階数（rank）とはそれぞれ濃度または次元を意味する。計数上の規約として $q=1$ を用いる。いずれの束においても最小元を $\bot$、最大元を $\top$ と書く。持ち上げグラフ（elevating graph）の頂点は $A<B$ なる非自明な区間 $(A,B)$ である。相異なる2頂点 $(A,B)$ と $(C,D)$ が隣接するとは、
+\begin{equation}
+ A\le C,\ B\le D\quad\Longrightarrow\quad B\le C
+ \label{lifting}
+\end{equation}
+が成り立ち、かつ2つの区間を入れ替えた含意も成り立つことをいう。クリーク数を $\omega_{n,q}$ と書き、
+\[
+ \mathcal L_k=\{(A,B):A<B,\ \rk A+\rk B=k\},\qquad R_k=|\mathcal L_k|
+\]
+とおく。各 $\mathcal L_k$ はクリークである。実際、階数和を固定したまま両端点が同時に広義単調増加すれば両端点は一致せざるを得ない。双対性より $R_{n-1}=R_{n+1}$ が従う。
+
+\begin{theorem}\label{main}
+いずれの束の族に対しても $\omega_{n,q}=\max\{R_n,R_{n+1}\}$ が成り立つ。これら2つの値は常に異なり、大きい方の層は次の表で与えられる。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+束 & $R_{n+1}>R_n$ & $R_n>R_{n+1}$\\
+\midrule
+ブール束 ($q=1$)&$n=2,4,6$& その他すべての $n$\\
+部分空間束 ($q\ge2$)&$n=2,4$& その他すべての $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$R_n>R_{n+1}$ のとき、最大クリークは $\mathcal L_n$ ただ1つである。そうでないとき、最大クリークは $\mathcal L_{n-1}$ と $\mathcal L_{n+1}$ であり、$(n,q)=(2,1)$ のときに限りさらに2つの最大クリークが存在する。
+\end{theorem}
+
+ブール束の場合、各元は $B$ の外、$B\setminus A$、または $A$ のいずれかに属する。対角区間（$A=B$）を除けば
+\[
+ R_k=[z^k]\big((1+z+z^2)^n-(1+z^2)^n\big)
+\]
+を得る。$n=8$ では $R_8=1107-70=1037$ である一方、$R_9=1016$ となる。したがって \cite{fpsac,luo} で提案された下界はこの階数において厳密値とは一致しない。層による構成自体は \cite{fpsac,luo} に現れており、階数8での逆転は \cite{adamyk} で指摘されている。本質的な課題は、対称性を一切仮定せずに任意のクリークを上からおさえることにある。
+
+\paragraph{動機。}
+ブール束の問題は概念形成の哲学における問いから生じた。「答えを導出すること」と「提案された答えを検証すること」をいかにして区別できるか、という問いである。動機となったモデルでは、座標 $f\colon[n]\to\{0,1,2\}$ が入れ子集合 $C=f^{-1}(0)$ と $D=f^{-1}(\{0,1\})$ を定める。この座標は $A\subseteq C$, $B\subseteq D$ かつ $B\nsubseteq C$ のとき、かつそのときに限り $A$ から $B$ へのステップを阻止する。ゆえに座標がそのステップを許容する必要十分条件が \eqref{lifting} である。$f$ が値 $1$ を一度もとらなければ $C=D$ となり、いかなるステップも阻止されない。残りの座標は非自明な区間と一対一に対応する。
+
+\paragraph{対象範囲。}
+\cite{fpsac} の問7.5および \cite{luo} の問10.10を、付随する命題・数表に照らして解釈する。いずれも $B_n$ 上の単一の移送系が持ち得る下被覆（lower covers）の最大数を問うている。すべての移送系の総数を数え上げることは別の問題である。
+
+\section{生成元から互いに持ち上げ合う区間へ}
+有限束 $L$ 上の移送系（transfer system）とは、束の順序に含まれる半順序であって、恒等射を含み、制限（restriction）で閉じているものをいう。すなわち $a\to b$ を $y\le b$ へ制限すると $a\wedge y\to y$ が得られる。集合 $S$ が生成する移送系は、恒等射と $S$ の矢印の制限たちの合成全体からなる。実際、そのような合成を制限するには、経路上の各頂点と新しい終域との交わりをとればよい。
+
+Luo と Rognerud の全単射 \cite[Theorem~6.1]{fpsac}, \cite[Theorems~1.5--1.6]{luo} の下で、クリークは対応する移送系 $T$ を生成し、その各頂点は $T$ の下被覆の相異なる結びラベル（各下被覆につき1つ）となる。ゆえにクリークの大きさが下被覆の個数に等しい。Adamyk らは群の移送系に対して極小生成集合の濃度不変性を証明している \cite[Proposition~2.13 and Corollary~2.14]{adamyk}。以下の直接的議論は任意の有限束に適用できる。
+
+\begin{lemma}\label{gen}
+有限束上の各移送系は、包含関係に関して極小な生成集合としてクリークを持つ。その極小生成集合はすべて同じ濃度を持つ。すべての移送系にわたるこの濃度の最大値はクリーク数に等しい。
+\end{lemma}
+\begin{proof}
+クリーク $F$ は冗長性のない生成集合である。固定した $f\in F$ に対し、$f$ が左持ち上げ性質 \eqref{lifting} を持つ相手の矢印全体は恒等射を含み、含意の直接適用により合成と制限で閉じている。$f$ は自身に対しては持ち上げ性質を持たないため、他の元から生成され得ない。
+
+逆に、移送系 $T$ を固定する。非恒等射が既約（indecomposable）であるとは、$T$ 内で真に中間の対象を経由して分解できないことをいう。制限順序に関して極大な既約矢印全体の集合を $E$ とする。有限性より、すべての非恒等射は既約矢印の合成に分解され、各既約矢印は $E$ の元の制限となるから、$E$ は $T$ を生成する。
+もし相異なる $(a,b),(c,d)\in E$ が \eqref{lifting} に反するならば、$x=b\wedge c$ とおく。すると $a\le x<b$ である。制限により $T$ 内で $a\to x$ かつ $x\to b$ となるから、既約性より $x=a$ を得る。ゆえに $(a,b)$ は $(c,d)$ の制限となり、極大性から両者は一致する。したがって $E$ はクリークである。
+
+$S$ を $T$ の包含極小な生成集合とする。恒等射は空集合から生成されるため $S$ には含まれない。各 $e=(a,b)\in E$ は既約性よりある $s=(u,v)\in S$ の制限である。各 $s$ に対し $T$ の非恒等既約矢印への分解を1つ固定し、その経路と $b$ との交わりをとる。非恒等ステップはちょうど1つだけ残り、それは $e$ に一致する。$E$ の極大性により元の分解中の当該ステップ自体も $e$ である。$a=u\wedge b\le u$ であり元の経路が $u$ から $a$ に到達することから $u=a$ となり、$e$ は固定した分解の最初のステップである。相異なる $e$ には相異なる $s$ が対応する。選ばれた $s$ たちだけで既に $E$ すなわち $T$ を生成するため、極小性より $|S|=|E|$ が従う。第1段落と合わせて主張が示された。
+\end{proof}
+
+\begin{corollary}\label{groups}
+すべての $G$-移送系にわたる極小基底の最大サイズを $c(G)$ で表す。相異なる素数 $p_1,\ldots,p_n$ と任意の素数 $p$ に対し、
+\[
+ c(C_{p_1\cdots p_n})=\omega_{n,1},\qquad c((C_p)^n)=\omega_{n,p}.
+\]
+\end{corollary}
+\begin{proof}
+いずれの群でも共役作用は自明であり、部分群束はそれぞれブール束および $\mathbb F_p$ 上の部分空間束である。補題\ref{gen}を適用すればよい。なお $q=p^a$ ($a>1$) の場合、部分空間束の結果は $\mathbb F_q$-線形部分空間のみを対象としており、加法群のすべての部分群を扱うものではない。
+\end{proof}
+
+\section{すべての区間型の一様標本化}
+区間 $(A,B)$ の型（type）を $(i,j)=(\rk A,\rk B)$ とする。$0\le i<j\le n$ に対するその重複度は
+\[
+ W_{ij}=\gb{n}{j}\gb{j}{i}
+ =\frac{[n]_q!}{[i]_q![j-i]_q![n-j]_q!},\qquad
+ [s]_q=1+q+\cdots+q^{s-1}
+\]
+で与えられる。ここで $[0]_q=0$、$[s]_q!=\prod_{h=1}^s[h]_q$（空積は $1$）である。ガウス二項係数は順序付き線形独立ベクトルを数えて基底の個数で割ることで部分空間を数え上げる。$q=1$ では通常の二項係数となる。よって $R_k=\sum_{i+j=k,\ i<j}W_{ij}$ である。
+
+\begin{lemma}\label{sampling}
+型全体に成分ごとの順序を入れ、型 $(i,j)$ に重み $W_{ij}$ を与える。このときクリーク数は型の反鎖（antichain）の最大総重みに等しい。
+\end{lemma}
+\begin{proof}
+台集合の順列 $(e,v_1,\ldots,v_{n-1})$ またはベクトル空間の順序基底 $(e,v_1,\ldots,v_{n-1})$ を一様に選ぶ。最初の $i$ 個の $v$ がなす集合または張る部分空間を $P_i$ とし、$e$ が生成する単元集合または直線を $E$ とする。すべての型の代表元を同時に
+\[
+ A_i=P_i,\qquad B_j=E\vee P_{j-1}
+\]
+によって選ぶ。固定した $(i,j)$ に対し、対称群または一般線形群がこれらの階数の旗に推移的に作用することから、代表元 $(A_i,B_j)$ はその型の中で一様分布に従う。もし $i\le i'$ かつ $j\le j'$ ならば $A_i\le A_{i'}$ かつ $B_j\le B_{j'}$ である一方、$E\le B_j$ かつ $E\nleq A_{i'}$ であるから、とくに $B_j\nleq A_{i'}$ となる。ゆえに比較可能な相異なる型の代表元どうしは \eqref{lifting} に反する。
+
+したがって、クリーク $F$ に属する代表元の型全体は反鎖をなす。反鎖の最大重みを $H$ とすれば、期待値をとることで
+\[
+ |F|=\sum_{i<j} W_{ij}\Pr((A_i,B_j)\in F)\le H
+\]
+を得る。逆に、最大重み反鎖に属する型の頂点をすべて選べば、異なる型の頂点どうしは端点順序で比較不能であり、同一型内で両端点が同時に包含関係を持てば一致するため、大きさ $H$ のクリークが得られる。
+\end{proof}
+指定した $E$ の存在により、前の区間が後の区間の始点より手前で終わることが阻止される。ここで $F$ に対する対称性の仮定は一切不要である。
+
+$F$ の型 $(i,j)$ の頂点全体を $F_{ij}$ とする。型 $(i,j)$ の各頂点が非負利得 $u_{ij}$ を持つ場合も、重み $u_{ij}W_{ij}$ を用いて同じ議論により最大クリーク利得が得られる。占有率ベクトル $|F_{ij}|/W_{ij}$ は標本化により反鎖の指示ベクトルの凸包に属し、逆に各指示ベクトルは選ばれた型の全頂点をとることで実現されるから、2つの凸包は一致する。
+
+\paragraph{例。} $n=4$ のブール束で、指定元を $4$ とする順列 $(4,1,2,3)$ をとる。型 $(0,2)$ と $(1,3)$ の代表元は $(\varnothing,\{4,1\})$ と $(\{1\},\{4,1,2\})$ であり、\eqref{lifting} に反する。対照的に、比較不能な型 $(0,3)$ と $(1,2)$ を合わせると $4+12=16$ 個の区間が得られ、すべて階数和 $3$ を持つ。
+
+\section{型の最適化}
+固定した階数差 $d=j-i\in\{1,\ldots,n\}$ に対する最大重みは
+\[
+ w_d=\gb{n}{d}\gb{n-d}{\lfloor(n-d)/2\rfloor}
+\]
+である。実際、$W_{i+1,i+d+1}/W_{i,i+d}=[n-d-i]_q/[i+1]_q$ より、$i$ の最大化点は $(n-d)/2$ の床と天井に一致する。反鎖に属する相異なる型 $(i,j),(i',j')$ について $i<i'$ と仮定すれば $j>j'$ となるから、$(j-i)-(j'-i')\ge2$ である。逆に、連続しない階数差の任意の部分集合に対しては $i_d=\lfloor(n-d)/2\rfloor$, $j_d=i_d+d$ とおくことで重み $w_d$ を同時に達成できる。ゆえに問題は連続しない添字集合上で重み和を最大化することに帰着される。
+
+\begin{lemma}\label{parity}
+最適な階数差の集合は、すべての奇数添字全体またはすべての偶数添字全体のいずれかである。
+\end{lemma}
+\begin{proof}
+$1\le d<n$ に対し、約分により
+\begin{equation}
+ \frac{w_{d+1}}{w_d}=\frac{[\lceil(n-d)/2\rceil]_q}{[d+1]_q}
+ \label{ratio}
+\end{equation}
+が成り立つ。この比は $d$ に関して狭義単調減少である。$w_d$ の任意の最大化点 $r$ を固定すると、$1\le d<r$ および $r<d\le n$ の各範囲において（たとえ隣接する2添字が最大値で並んだとしても）重みは $r$ からの距離に関して狭義単調に減少する。
+
+$r$ を選ぶか否かを固定する。いずれの側においても、選ばれた距離を $t_1<\cdots<t_k$ と並べる。非連続性より、$r$ を選ぶときは $a=2$、選ばないときは $a=1$ として $t_j\ge a+2(j-1)$ が成り立つ。選んだ添字をこれらの最小距離へ詰めると実行可能性が保たれ、すべての不等号が等号でない限り重み和は真に増加する。すべての重みが正であるから、この等差数列はその偶奇の最後の利用可能位置まで伸びていなければならない。反対側の添字とは少なくとも $2$ 離れているため、$r$ での選択を固定すれば両側は独立に最適化でき、それらの和集合（$r$ を選んだ場合は $r$ も含めて）はちょうど一方の偶奇クラス全体となる。
+\end{proof}
+
+$d\equiv n\pmod2$ のとき最大化型は一意であり階数和 $n$ を持つ。逆の偶奇では2つの選択肢が階数和 $n-1$ と $n+1$ を持つ。よって2つの偶奇クラスの総重みは $R_n$ と $R_{n+1}$ である。後者の偶奇では連続して選ばれる差が $2$ ずつ異なるため、床と天井を途中で切り替えると一方の端点階数が一致して比較可能になってしまう。ゆえにすべての選択は同じ側に揃わなければならない。
+
+\paragraph{ブール束での比較。}
+$c_k=[z^k](1+z+z^2)^n$ とおく。対称性と単峰性（$(1,1,1)$ との畳み込みによる帰納法）から $c_n\ge c_{n+1}$ である。奇数 $n$ では隣接層のみが正の対角補正を引かれるため $R_n>R_{n+1}$ となる。偶数 $n$ に対しては
+\[
+ D_n=c_n-c_{n+1}=\frac1{2\pi}\int_{-\pi}^{\pi}(1-\cos t)(1+2\cos t)^n\,dt,\qquad R_n-R_{n+1}=D_n-\binom{n}{n/2}
+\]
+とおく。第1式はフーリエ逆変換、第2式は対角成分の除去による。$D_{2m}$ は正測度の下での $(1+2\cos t)^2$ のモーメントであるから、コーシー・シュワルツの不等式より
+\[
+ D_{2m}^2\le D_{2m-2}D_{2m+2}\quad(m\ge1)
+\]
+となり、比 $D_{2m+2}/D_{2m}$ は広義単調増加である。$D_2,D_4,D_6,D_8$ の値は $1,3,15,91$ であり、$91/15>4$、$D_8>70$、かつ $\binom{2m+2}{m+1}/\binom{2m}{m}<4$ であるから、帰納法により $n\ge8$ なるすべての偶数 $n$ で $D_n>\binom{n}{n/2}$ が従う。$n=2,4,6$ では逆向きの不等号が成り立つ。以上でブール束の比較が示された。
+
+\section{有限体上の層の比較}
+$q\ge2$ とし、$[a]_q$ を $[a]$ と略記し、$1\le d\le n$ の外では $w_d=0$ とおく。次式の符号を決定する：
+\[
+ \Delta=R_n-R_{n+1}=\sum_{d=1}^n(-1)^{n-d}w_d.
+\]
+$a,b\ge1$ に対し、恒等式 $[a+b]=q^b[a]+[b]$ から $[a]/[a+b]<q^{-b}$ が得られる。\eqref{ratio} により重みは1つまたは2つの最大項から外側に向かって減少し、正の項から始まる外向きの交代和は連続する2項を対にすることで非負となる。
+
+\paragraph{$n=3m$, $m\ge1$ の場合。} 最大重み $w_m$ は正の符号で現れる。両隣の重みはいずれも高々 $w_m[m]/[m+1]$ であり負の符号で現れる。残りの項は両側とも正の項から始まる。ゆえに
+\[
+ \Delta\ge w_m\left(1-2\frac{[m]}{[m+1]}\right)>0.
+\]
+
+\paragraph{$n=3m+1$, $m\ge2$ の場合。} 等しい最大項 $w_m=w_{m+1}$ が相殺する。左側の次の正の項は $w_{m-1}$ であり、相殺後に最も近い2つの負の項は
+\[
+ \frac{w_{m+2}}{w_{m-1}}=\frac{[m+1]}{[m+2]}<q^{-1},\qquad
+ \frac{w_{m-2}}{w_{m-1}}\le\frac{[m-1]}{[m+2]}<q^{-3}
+\]
+を満たす（$m=2$ では第2式で $w_0=0$ を用いる）。残余を対にすれば $\Delta\ge w_{m-1}-w_{m-2}-w_{m+2}>0$ を得る。
+
+\paragraph{$n=3m+2$, $m\ge1$ の場合。} 再び $w_m=w_{m+1}$ が相殺し、右側の次の正の項 $w_{m+2}$ に対して
+\[
+ \frac{w_{m-1}}{w_{m+2}}\le\frac{[m]}{[m+1]}<q^{-1},\qquad
+ \frac{w_{m+3}}{w_{m+2}}=\frac{[m]}{[m+3]}<q^{-3}
+\]
+が成り立つ（$m=1$ では第1式で $w_0=0$ を用いる）。両側の残余は空であるか正の項から始まり、$q^{-1}+q^{-3}<1$ であるから $\Delta>0$ を得る。
+
+\paragraph{低階数。} $n=1$ では $\Delta=1$、$n=2$ では $\Delta=1-[2]<0$、$n=4$ では等しい最大項 $w_1=w_2$ が相殺して $\Delta=w_4-w_3=1-[4]<0$ となる。以上で有限体上の比較が完了した。
+
+比較のため、3つの偶数階数に対する2層の大きさを次表に示す。各欄は指定された階数和にわたる重複度 $W_{ij}$ の和である。
+\begin{center}
+\begin{tabular}{r@{\qquad}rr@{\qquad}rr}
+\toprule
+ &\multicolumn{2}{c@{\qquad}}{ブール束}&\multicolumn{2}{c}{$\mathbb F_2$ 上の部分空間束}\\
+$n$&$R_n$&$R_{n+1}$&$R_n$&$R_{n+1}$\\
+\midrule
+4&13&16&106&120\\
+6&121&126&24739&19593\\
+8&1037&1016&22118956&18751170\\
+\bottomrule
+\end{tabular}
+\end{center}
+系\ref{groups}により、ブール束の比較は \cite[Theorem~C]{adamyk} の下界での等号成立を与え、$q=p$ とした有限体の比較は \cite[Conjecture~8.3]{adamyk} を証明する。いずれの束の族でも最大化型は \cite{adamyk} の用語における虹（rainbows）である。
+
+\section{等号成立条件と最大クリークの形}
+$F$ を最大クリークとし、$X$ を補題\ref{sampling}で標本化された反鎖の重みとする。すべての標本に対して $X\le H$ であり、かつ $\mathbb E X=|F|=H$ である。各標本は正の確率を持つため、すべての標本が最適反鎖を与えなければならない。
+
+中央層の方が大きいとき、補題\ref{parity}および選ばれた各階数差における最大化型の一意性により、すべての標本で同一の中央型が強制される。すべての区間は何らかの標本に現れるため、$F=\mathcal L_n$ となる。
+
+隣接層の方が大きいとき、第4節より最適な型の反鎖は階数和 $n-1$ または $n+1$ のものに限られる。標本ごとに異なる側が選ばれる可能性を排除すればよい。$n\ge3$ とし、$P\le K$ なる点 $P$ と超平面 $K$ を任意にとる。$P$ を生成する $v_1$ をとり、それを $K$ の順列または基底へと延長し、その中の別の一元を $e$ に指定し、さらに $K$ の外に $v_{n-1}$ をとる。すると $A_1=P$ かつ $B_{n-1}=K$ となる。階数差 $n-1$ における2通りの選択より
+\[
+ \mathbf 1_F(\bot,K)+\mathbf 1_F(P,\top)=1\qquad(P\le K)
+\]
+が成り立つ。任意の2点は共通の超平面に含まれるため、第2項の指示関数はすべての点上で定数となる。ゆえにすべての標本が同じ側を選び、クリークは層全体 $\mathcal L_{n-1}$ または $\mathcal L_{n+1}$ に一致する。
+
+$n=2$ では区間 $(\bot,\top)$ は孤立点であり、区間 $(\bot,P)$ 全体と $(P,\top)$ 全体がそれぞれ完全グラフをなす。両者の間の辺は対応するマッチング辺のみであり、各側は $q+1$ 頂点を持つ。両側に交わるクリークの大きさは高々 $2$ であり、それが最大となるのは $q=1$ のときに限られ、その場合は2本のマッチング辺がさらに2つの最大クリークを与える。以上で定理\ref{main}の証明が完了した。
+
+補題\ref{gen}と第2節の全単射により、固定されたラベル付き束上で最大サイズの極小基底を持つ移送系の個数は、$R_n>R_{n+1}$ のとき $1$、$(n,q)=(2,1)$ のとき $4$、それ以外のとき $2$ である。
+
+\begingroup
+\small
+\newcommand{\declarationheading}[1]{\par\addvspace{9pt}\noindent{\normalsize\bfseries #1}\par\nobreak\vspace{2pt}\noindent}
+\declarationheading{謝辞（Acknowledgements）}
+本研究を支援してくださった T.~Sugimoto 氏、K.~Moribayashi 氏、M.~Sunako 氏に感謝する。
+
+\declarationheading{資金提供（Funding）}
+本研究は著者個人の資金により行われたものであり、公共・商業・非営利部門のいかなる資金提供機関からも特定の助成を受けていない。
+
+\declarationheading{利益相反の申告（Declaration of competing interest）}
+本論文で報告された研究に影響を与え得る既知の競合する金銭的利益または個人的関係はない。
+
+\declarationheading{生成AI利用に関する申告（Declaration of generative AI use）}
+著者は本研究の初期発想を自ら考案し、数学的定式化と証明の精密化のために ChatGPT (OpenAI) および \mbox{Gemini} (Google) を使用した。また草稿作成、日本語から英語への翻訳、証明の点検および数値検算のために ChatGPT を使用した。著者は AI の生成出力を精査し、証明・引用・参考文献・英訳をすべて自ら検証し、必要に応じて原稿を改訂した。本論文の内容に対する全責任は著者が負う。
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{fpsac} Y. Luo and B. Rognerud, Lattice of transfer systems, S\'em. Lothar. Combin. 93B (2025), Article 112 (FPSAC, Sapporo).
+\bibitem{luo} Y. Luo and B. Rognerud, On the lattice of the weak factorization systems on a finite lattice, J. Algebra 693 (2026), 277--328. \href{https://doi.org/10.1016/j.jalgebra.2026.01.017}{doi:10.1016/j.jalgebra.2026.01.017}. Numbering follows \href{https://arxiv.org/abs/2410.06182v1}{\mbox{arXiv:2410.06182v1}}.
+\bibitem{adamyk} K. Adamyk, S. Balchin, M. Barrero, S. Scheirer, N. Wisdom and V. Zapata Castro, On minimal bases in homotopical combinatorics, \href{https://arxiv.org/abs/2506.11159}{arXiv:2506.11159v1} (2025).
+\end{thebibliography}
+\end{document}
